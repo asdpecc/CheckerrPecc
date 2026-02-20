@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PeccRefs | Checker ZeroAuth</title>
+  <style>
+    html,body{height:100%}body{margin:0;background:#0f1115;color:#e5e7eb;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;display:flex;align-items:center;justify-content:center}
+    .wrap{max-width:780px;padding:24px;text-align:center}
+    .skeleton{height:6px;background:#1a1e24;border-radius:999px;overflow:hidden;margin:10px 0}
+    .skeleton > i{display:block;height:100%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);animation:shm 1.8s infinite}
+    @keyframes shm{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+    .muted{color:#9ca3af;font-size:14px;margin-top:8px}
+    .err{color:#f87171}
+  </style>
+</head>
+<body>
+  <div class="wrap" id="app">
+    <h2>Carregando interface…</h2>
+    <div class="skeleton"><i></i></div>
+    <div class="skeleton"><i></i></div>
+    <p class="muted">Se demorar, verifique a conexão.</p>
+  </div>
+  <script>
+    (async () => {
+      const target = 'gate.php';
+      try {
+        const res = await fetch(target, { credentials: 'same-origin' });
+        const html = await res.text();
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        document.open();
+        document.write(html);
+        document.close();
+      } catch (e) {
+        const app = document.getElementById('app');
+        app.innerHTML = '<h2 class="err">Erro ao carregar a interface</h2>' +
+          '<p class="muted">Não foi possível carregar '+target+'.</p>' +
+          '<p class="muted">Dica: no Vercel, mantenha este index.html e publique /api/check como função.</p>';
+      }
+    })();
+  </script>
+</body>
+<!-- Esta página apenas carrega gate.php para ambientes onde .php é baixado -->
+</html>
